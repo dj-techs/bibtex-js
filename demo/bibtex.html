@@ -10,6 +10,7 @@
     
     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js"></script>
     <script src="../src/bibtex_js.js" type="text/javascript" charset="utf-8"></script>
+    <bibtex src="../test.bib"></bibtex>
     
     <style>
     body{ font: 80% "Trebuchet MS", sans-serif; margin: 10px;}
@@ -261,25 +262,43 @@
 
 <h1> Template </h1>
 <textarea id="bibtex_template_input">
-<div class="if author" style="font-weight: bold;">
-  <span class="if year">
-    <span class="year"></span>, 
-  </span>
-  <span class="author"></span>
-  <span class="if url" style="margin-left: 20px">
-    <a class="url" style="color:black; font-size:10px">(view online)</a>
-  </span>
-</div>
-<div style="margin-left: 10px; margin-bottom:5px;">
-  <span class="title"></span>
-</div>
+  <ul> <li>
+    <span class="if title">
+      <a class="url">
+          <span class="title"></span>
+      </a>
+    </span>
+    <div class="if author">
+      <span class="author"></span>
+    </div>
+    <div>
+      <span class="if journal"><span class="journal"></span></span>
+      <span class="if month"><span class="month"></span>,</span> 
+      <span class="if year"><span class="year"></span></span>.
+    </div>
+  </li></ul>
 </textarea>
-
-<div class="bibtex_template"></div>
 
 <h1> Rendered </h1>
 
 <div id="bibtex_display">
+  <div class="bibtex_template">
+  <ul> <li>
+    <span class="if title">
+      <a class="url">
+          <span class="title"></span>,
+      </a>
+    </span>
+    <div class="if author">
+      <span class="author"></span>
+    </div>
+    <div>
+      <span class="if journal"><em><span class="journal"></span></em></span>
+      <span class="if month"><span class="month"></span>,</span> 
+      <span class="if year"><span class="year"></span></span>.
+    </div>
+  </li></ul>
+  </div>
 </div>
 
 <script type="text/javascript" charset="utf-8">
@@ -295,7 +314,7 @@
       refresh = false;
     }
   }, 500);
-
+  /*
   // monitor template for changes and add template to dom
   $("#bibtex_template_input").keyup(function() {
     $(".bibtex_template").html($("#bibtex_template_input").val());
@@ -307,6 +326,7 @@
   $("#bibtex_input").keyup(function() {
     refresh = true;
   });
+  */
 </script>
 
 </body>
